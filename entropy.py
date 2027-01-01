@@ -1,3 +1,4 @@
+import json
 import math
 import os
 
@@ -6,6 +7,7 @@ def calculate_entropy(data):
     entropy = - sum(p * math.log(p) / math.log(2.0) for p in probabilities)
     return entropy
 
+is_storm = {}
 files = os.listdir(".")
 for file in files:
     if file.endswith(".sub"):
@@ -15,8 +17,8 @@ for file in files:
                 if "Data_RAW" in new_line:
                     bin_raw = new_line.split("Data_RAW: ")[1].strip()
                     entropy = calculate_entropy(bin_raw)
-                    if entropy > 2:
-                        print(f"{file}: {entropy} | likely")
+                    if entropy > 3:
+                        is_storm.update({file: entropy})
 
-                    else:
-                        print(f"{file}: {entropy} | unlikely")
+out = json.dumps(is_storm, indent=4)
+print(out)
